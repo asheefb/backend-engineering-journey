@@ -113,6 +113,34 @@ AuthenticationProvider
 Authenticated Authentication
 ```
 
+```
+              Login Request
+                    |
+                    v
+          AuthenticationManager
+                    |
+                    v
+        DaoAuthenticationProvider
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+ CustomUserDetailsService  PasswordEncoder
+          |                   |
+          v                   |
+      Database                |
+          |                   |
+          v                   |
+    CustomUserDetails --------+
+                    |
+                    v
+          Password Verification
+                    |
+             +------+------+
+             |             |
+          Success        Failure
+```
+
 ------------------------------------------------------------------------
 
 ## 3. SecurityContext and SecurityContextHolder
